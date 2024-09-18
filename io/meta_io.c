@@ -101,7 +101,7 @@ void get_output_filename(char *buffer, int maxlen, int64_t snap, int64_t chunk, 
 void read_particles(char *filename) {
   int64_t i, j, gadget = 0;
   int64_t p_start = num_p;
-  float dx, ds, z, a, vel_mul;
+  float dx, ds; //, z, a, vel_mul;
   double *origin, origin_offset[3] = {0};
   if (!strcasecmp(FILE_FORMAT, "ASCII")) load_particles(filename, &p, &num_p);
   else if (!strncasecmp(FILE_FORMAT, "GADGET", 6)
@@ -165,17 +165,17 @@ void read_particles(char *filename) {
     origin = (LIGHTCONE == 2) ? LIGHTCONE_ALT_ORIGIN : LIGHTCONE_ORIGIN;
     for (i=p_start; i<num_p; i++) {
       if (LIGHTCONE == 2) p[i].id = -p[i].id; //Make ids different
-      for (j=0,dx=0; j<3; j++) {
-	ds = p[i].pos[j] - origin[j];
-	dx += ds*ds;
+      for (j=0/*,dx=0*/; j<3; j++) {
+	//ds = p[i].pos[j] - origin[j];
+	//dx += ds*ds;
 	p[i].pos[j] -= origin_offset[j];
       }
-      if (!gadget) continue;
+/*      if (!gadget) continue;
       dx = sqrt(dx);
       z = comoving_distance_h_to_redshift(dx);
       a = scale_factor(z);
       vel_mul = sqrt(a);
-      for (j=0; j<3; j++) p[i].pos[j+3] *= vel_mul;
+      for (j=0; j<3; j++) p[i].pos[j+3] *= vel_mul;*/
     }
   }
 }
