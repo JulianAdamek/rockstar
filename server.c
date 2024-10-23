@@ -589,7 +589,7 @@ int server(void) {
       if (server_error_state) { reset_error(); reload_parts = 1; continue; }
     }
     if (((strcasecmp(OUTPUT_FORMAT, "ASCII") != 0) || TEMPORAL_HALO_FINDING)
-	&& !DUMP_PARTICLES[0] && !IGNORE_PARTICLE_IDS)
+	&& !DUMP_PARTICLES[0])
       do_merger_tree(snap);
     if (server_error_state) { reset_error(); reload_parts = 1; continue; }
 
